@@ -19,7 +19,7 @@ export default function RootLayout() {
 
 function StoreNavigation() {
   const router = useRouter();
-  const { cartItems, status, error, retry } = useStore();
+  const { status, error, retry } = useStore();
 
   if (status === 'loading') {
     return (
@@ -51,10 +51,7 @@ function StoreNavigation() {
 
   return (
     <SafeAreaView style={styles.container}>
-      <StoreHeader
-        cartCount={cartItems.reduce((total, item) => total + item.quantity, 0)}
-        onOpenCart={() => router.navigate('/cart')}
-      />
+      <StoreHeader />
       {error ? (
         <Text style={styles.inlineError} accessibilityRole="alert">
           Could not save cart changes: {error}

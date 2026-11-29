@@ -1,48 +1,26 @@
-import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
-export default function SettingsScreen({
-  categories,
-  selectedCategory,
-  onSelectCategory,
-}) {
+export default function SettingsScreen() {
   return (
     <ScrollView
       style={styles.container}
       contentContainerStyle={styles.content}
       showsVerticalScrollIndicator={false}>
-      <Text style={styles.title}>Settings</Text>
-      <Text style={styles.subtitle}>Personalize your shopping experience.</Text>
+      <Text style={styles.title}>About the Vintage Store</Text>
+      <Text style={styles.subtitle}>Sneakers and streetwear with timeless style.</Text>
 
       <View style={styles.section}>
-        <Text style={styles.sectionTitle}>SHOPPING PREFERENCES</Text>
-        <View style={styles.preferenceCard}>
-          <Text style={styles.preferenceTitle}>Default product category</Text>
-          <Text style={styles.preferenceDescription}>
-            Choose the category selected when you return to Home during this session.
+        <Text style={styles.sectionTitle}>OUR STORE</Text>
+        <View style={styles.aboutCard}>
+          <Text style={styles.aboutTitle}>Vintage Store</Text>
+          <Text style={styles.aboutDescription}>
+            Vintage Store is a curated destination for vintage sneakers and streetwear.
+            We bring together standout pieces that blend classic culture with modern style.
           </Text>
-          <View style={styles.categoryList}>
-            {categories.map((category) => {
-              const isSelected = selectedCategory === category;
-
-              return (
-                <TouchableOpacity
-                  key={category}
-                  style={[styles.categoryOption, isSelected && styles.selectedCategoryOption]}
-                  onPress={() => onSelectCategory(category)}
-                  accessibilityRole="button"
-                  accessibilityState={{ selected: isSelected }}>
-                  <Text
-                    style={[
-                      styles.categoryOptionText,
-                      isSelected && styles.selectedCategoryOptionText,
-                    ]}>
-                    {category}
-                  </Text>
-                  {isSelected ? <Text style={styles.checkmark}>✓</Text> : null}
-                </TouchableOpacity>
-              );
-            })}
-          </View>
+          <Text style={styles.aboutDescription}>
+            Explore Sneakers, Clothing, and Accessories from a collection made for
+            collectors and everyday wear.
+          </Text>
         </View>
       </View>
     </ScrollView>
@@ -77,55 +55,22 @@ const styles = StyleSheet.create({
     fontWeight: '800',
     letterSpacing: 1,
   },
-  preferenceCard: {
+  aboutCard: {
     padding: 16,
     backgroundColor: '#FFFDFB',
     borderRadius: 12,
     borderWidth: 1,
     borderColor: '#E9DECF',
   },
-  preferenceTitle: {
+  aboutTitle: {
     color: '#2C221E',
-    fontSize: 16,
+    fontSize: 18,
     fontWeight: '700',
   },
-  preferenceDescription: {
-    marginTop: 5,
+  aboutDescription: {
+    marginTop: 10,
     color: '#746355',
     fontSize: 13,
     lineHeight: 19,
-  },
-  categoryList: {
-    gap: 8,
-    marginTop: 16,
-  },
-  categoryOption: {
-    minHeight: 44,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: 12,
-    backgroundColor: '#FAF6F0',
-    borderRadius: 8,
-    borderWidth: 1,
-    borderColor: '#E9DECF',
-  },
-  selectedCategoryOption: {
-    backgroundColor: '#F4EBDD',
-    borderColor: '#A05B39',
-  },
-  categoryOptionText: {
-    color: '#4F3F34',
-    fontSize: 14,
-    fontWeight: '600',
-  },
-  selectedCategoryOptionText: {
-    color: '#2C221E',
-    fontWeight: '700',
-  },
-  checkmark: {
-    color: '#A05B39',
-    fontSize: 16,
-    fontWeight: '800',
   },
 });
