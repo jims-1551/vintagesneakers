@@ -9,7 +9,7 @@ import {
   View,
 } from 'react-native';
 
-import { saveOrder } from '../data/store-database';
+import { saveOrder } from '../data/store-storage';
 
 const PAYMENT_METHOD = 'Cash on Delivery (COD)';
 

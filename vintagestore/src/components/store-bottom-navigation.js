@@ -1,9 +1,9 @@
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 const tabs = [
-  { name: 'Home', icon: '🏠' },
-  { name: 'Cart', icon: '🛒' },
-  { name: 'Settings', icon: '⚙️' },
+  { name: 'index', label: 'Home', icon: '🏠' },
+  { name: 'cart', label: 'Cart', icon: '🛒' },
+  { name: 'settings', label: 'Settings', icon: '⚙️' },
 ];
 
 export default function StoreBottomNavigation({ activeTab, onChangeTab }) {
@@ -21,7 +21,7 @@ export default function StoreBottomNavigation({ activeTab, onChangeTab }) {
             accessibilityState={{ selected: isActive }}
           >
             <Text style={[styles.navIcon, isActive && styles.activeNavText]}>{tab.icon}</Text>
-            <Text style={[styles.navLabel, isActive && styles.activeNavText]}>{tab.name}</Text>
+            <Text style={[styles.navLabel, isActive && styles.activeNavText]}>{tab.label}</Text>
           </TouchableOpacity>
         );
       })}
