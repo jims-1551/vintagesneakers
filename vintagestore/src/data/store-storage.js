@@ -1,6 +1,9 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as SQLite from 'expo-sqlite';
 
+import { createOrderReceipt } from './order-utils';
+import { getProductId } from './product-utils';
+
 const STORAGE_KEY = 'vintagestore.store-data.v1';
 const LEGACY_DATABASE_NAME = 'vintagestore.db';
 
@@ -12,13 +15,6 @@ function serializeWrite(operation) {
   const pendingWrite = writeQueue.then(operation);
   writeQueue = pendingWrite.catch(() => {});
   return pendingWrite;
-}
-
-function productId(name) {
-  return name
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '');
 }
 
 function getUnitPrice(product) {
@@ -86,7 +82,7 @@ async function readLegacyData(seedProducts) {
          ORDER BY cart_items.rowid`
       );
       const seedById = new Map(
-        seedProducts.map((product) => [productId(product.name), product])
+        seedProducts.map((product) => [getProductId(product.name), product])
       );
 
       for (const row of rows) {
@@ -201,7 +197,7 @@ export async function getProducts(seedProducts) {
 
   return seedProducts.map((product) => ({
     ...product,
-    id: productId(product.name),
+    id: getProductId(product.name),
     unitPrice: getUnitPrice(product),
   }));
 }
@@ -209,7 +205,10 @@ export async function getProducts(seedProducts) {
 export async function getCartItems(seedProducts) {
   const { cartItems } = await ensureStoreInitialized(seedProducts);
   const seedById = new Map(
-    seedProducts.map((product) => [productId(product.name), product])
+    seedProducts.map((product) => [
+      product.id || getProductId(product.name),
+      product,
+    ])
   );
 
   return cartItems.map((item) => {
@@ -333,28 +332,7 @@ export async function clearCart() {
 }
 
 export async function saveOrder(cartItems, paymentMethod) {
-  const createdAt = new Date().toISOString();
-  const orderNumber = `VS-${Date.now().toString(36).toUpperCase()}-${Math.random()
-    .toString(36)
-    .slice(2, 7)
-    .toUpperCase()}`;
-  const items = cartItems.map((item) => ({
-    id: item.id,
-    productId: item.productId,
-    productName: item.productName,
-    color: item.color,
-    size: item.size,
-    quantity: item.quantity,
-    unitPrice: item.unitPrice,
-    total: item.unitPrice * item.quantity,
-  }));
-  const order = {
-    orderNumber,
-    date: new Date(createdAt).toLocaleString(),
-    paymentMethod,
-    items,
-    total: items.reduce((sum, item) => sum + item.total, 0),
-  };
+  const order = createOrderReceipt(cartItems, paymentMethod);
 
   await updateStoreData((current) => ({
     ...current,

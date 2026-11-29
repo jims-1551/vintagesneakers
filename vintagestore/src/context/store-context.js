@@ -9,8 +9,14 @@ import {
   getCartItems,
   getProducts,
   initializeStoreStorage,
+  saveOrder as saveLocalOrder,
   updateCartQuantity as updateStoredCartQuantity,
 } from '../data/store-storage';
+import {
+  fetchSupabaseProducts,
+  isSupabaseEnabled,
+  submitSupabaseOrder,
+} from '../data/supabase-api';
 
 const productCategories = ['All', 'Sneakers', 'Clothing', 'Accessories'];
 const StoreContext = createContext(null);
@@ -28,10 +34,11 @@ export function StoreProvider({ children }) {
 
     try {
       await initializeStoreStorage(initialProducts);
-      const [storedProducts, storedCartItems] = await Promise.all([
-        getProducts(initialProducts),
-        getCartItems(initialProducts),
-      ]);
+      const useSupabase = isSupabaseEnabled();
+      const storedProducts = useSupabase
+        ? await fetchSupabaseProducts(initialProducts)
+        : await getProducts(initialProducts);
+      const storedCartItems = await getCartItems(storedProducts);
       setProducts(storedProducts);
       setCartItems(storedCartItems);
       setStatus('ready');
@@ -50,7 +57,7 @@ export function StoreProvider({ children }) {
   const runCartMutation = useCallback(async (operation) => {
     try {
       await operation();
-      setCartItems(await getCartItems(initialProducts));
+      setCartItems(await getCartItems(products));
       setError('');
       return true;
     } catch (mutationError) {
@@ -59,7 +66,7 @@ export function StoreProvider({ children }) {
       );
       return false;
     }
-  }, []);
+  }, [products]);
 
   const addToCart = useCallback((product, size, color) => {
     const cartItem = {
@@ -100,6 +107,12 @@ export function StoreProvider({ children }) {
     [runCartMutation]
   );
 
+  const placeOrder = useCallback((items, paymentMethod) => {
+    return isSupabaseEnabled()
+      ? submitSupabaseOrder(items, paymentMethod)
+      : saveLocalOrder(items, paymentMethod);
+  }, []);
+
   const value = useMemo(
     () => ({
       cartItems,
@@ -115,6 +128,7 @@ export function StoreProvider({ children }) {
       editCartVariant,
       deleteCartItem,
       clearCart,
+      placeOrder,
     }),
     [
       cartItems,
@@ -128,6 +142,7 @@ export function StoreProvider({ children }) {
       editCartVariant,
       deleteCartItem,
       clearCart,
+      placeOrder,
     ]
   );
 

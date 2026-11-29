@@ -17,6 +17,7 @@ export default function CartScreen({
   onUpdateQuantity,
   onEditVariant,
   onContinueShopping,
+  onSaveOrder,
 }) {
   const [editingItemId, setEditingItemId] = useState(null);
   const [draftColor, setDraftColor] = useState('');
@@ -207,6 +208,7 @@ export default function CartScreen({
           subtotal={subtotal}
           disabled={editingItemId !== null}
           onClearCart={onClearCart}
+          onSaveOrder={onSaveOrder}
         />
       </View>
     </View>

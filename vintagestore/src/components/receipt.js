@@ -9,8 +9,6 @@ import {
   View,
 } from 'react-native';
 
-import { saveOrder } from '../data/store-storage';
-
 const PAYMENT_METHOD = 'Cash on Delivery (COD)';
 
 export default function CheckoutFlow({
@@ -18,6 +16,7 @@ export default function CheckoutFlow({
   subtotal,
   disabled,
   onClearCart,
+  onSaveOrder,
 }) {
   const [checkoutVisible, setCheckoutVisible] = useState(false);
   const [receipt, setReceipt] = useState(null);
@@ -30,12 +29,12 @@ export default function CheckoutFlow({
     setCheckoutError('');
 
     try {
-      const savedReceipt = await saveOrder(cartItems, PAYMENT_METHOD);
+      const savedReceipt = await onSaveOrder(cartItems, PAYMENT_METHOD);
       setReceipt(savedReceipt);
       setCheckoutVisible(false);
     } catch (error) {
       setCheckoutError(
-        error instanceof Error ? error.message : 'Could not save this order locally.'
+        error instanceof Error ? error.message : 'Could not save this order.'
       );
     } finally {
       setCheckoutBusy(false);
@@ -121,8 +120,7 @@ export default function CheckoutFlow({
               <Text style={styles.totalValue}>{formatPrice(subtotal)}</Text>
             </View>
             <Text style={styles.checkoutNotice}>
-              Local demo checkout. The order is saved on this device only; no payment is
-              taken and no delivery is arranged.
+              Demo checkout. No payment is taken and no delivery is arranged.
             </Text>
             {checkoutError ? (
               <Text style={styles.checkoutError} accessibilityRole="alert">
@@ -208,7 +206,7 @@ function ReceiptModal({ receipt, error, onClose, onDone }) {
             <Text style={styles.totalValue}>{formatPrice(receipt.total)}</Text>
           </View>
           <Text style={styles.checkoutNotice}>
-            Saved locally for reference only. COD payment and order delivery are not active.
+            Saved for reference only. COD payment and order delivery are not active.
           </Text>
           {error ? (
             <Text style={styles.checkoutError} accessibilityRole="alert">

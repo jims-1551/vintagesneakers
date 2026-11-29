@@ -12,6 +12,7 @@ export default function CartRoute() {
     editCartVariant,
     deleteCartItem,
     clearCart,
+    placeOrder,
   } = useStore();
 
   return (
@@ -23,6 +24,7 @@ export default function CartRoute() {
       onContinueShopping={() => router.navigate('/')}
       onDeleteItem={deleteCartItem}
       onClearCart={clearCart}
+      onSaveOrder={placeOrder}
     />
     </View>
   );
