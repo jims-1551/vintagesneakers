@@ -18,7 +18,6 @@ import {
   submitSupabaseOrder,
 } from '../data/supabase-api';
 
-const productCategories = ['All', 'Sneakers', 'Clothing', 'Accessories'];
 const StoreContext = createContext(null);
 
 export function StoreProvider({ children }) {
@@ -118,7 +117,6 @@ export function StoreProvider({ children }) {
       cartItems,
       products,
       defaultCategory,
-      productCategories,
       status,
       error,
       retry: loadStore,

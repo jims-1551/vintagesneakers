@@ -70,7 +70,6 @@ function StoreNavigation() {
         <Tabs.Screen name="index" options={{ title: 'Home' }} />
         <Tabs.Screen name="cart" options={{ title: 'Cart' }} />
         <Tabs.Screen name="settings" options={{ title: 'Settings' }} />
-        <Tabs.Screen name="explore" options={{ href: null }} />
       </Tabs>
     </SafeAreaView>
   );
