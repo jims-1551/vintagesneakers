@@ -11,6 +11,7 @@ import {
 // checkout ngan receipt na bulag sa cart presentation  
 import CheckoutFlow from './receipt';
 
+// CartScreen component para sa pagpakita san mga items sa cart.
 export default function CartScreen({
   cartItems,  //mga products sa cart
   onDeleteItem, //function para magtanggal item
