@@ -45,12 +45,14 @@ export default function CartScreen({
     }
   };
 
+//Kun wara sulod an cart, empty cart message an nagawas ngan Continue Shopping.
   if (cartItems.length === 0) {
     return (
       <View style={styles.emptyCartState}>
         <Text style={styles.emptyCartIcon}>🛒</Text>
         <Text style={styles.emptyCartTitle}>Your cart is empty</Text>
         <Text style={styles.emptyCartText}>Find a vintage favorite and it will show up here.</Text>
+        {/* button para bumalik sa home screen */}
         <TouchableOpacity
           style={styles.continueButton}
           onPress={onContinueShopping}
