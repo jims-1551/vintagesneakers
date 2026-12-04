@@ -83,6 +83,7 @@ export default function CartScreen({
         </TouchableOpacity>
       </View>
 
+{/* ScrollView para sa list san cart items */}
       <ScrollView contentContainerStyle={styles.cartList} showsVerticalScrollIndicator={false}>
         {cartItems.map((item) => (
           <View key={item.id} style={styles.cartItem}>
