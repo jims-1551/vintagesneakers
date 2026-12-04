@@ -8,16 +8,17 @@ import {
   View,
 } from 'react-native';
 
+// checkout ngan receipt na bulag sa cart presentation  
 import CheckoutFlow from './receipt';
 
 export default function CartScreen({
-  cartItems,
-  onDeleteItem,
-  onClearCart,
-  onUpdateQuantity,
-  onEditVariant,
-  onContinueShopping,
-  onSaveOrder,
+  cartItems,  //mga products sa cart
+  onDeleteItem, //function para magtanggal item
+  onClearCart, // function para idelete tanan na item
+  onUpdateQuantity, //function para mag-iban ngan magdugang item
+  onEditVariant, //function para masave an bag-o na color ngan size
+  onContinueShopping, //function para bumalik sa homescreen
+  onSaveOrder, //function para isave an order
 }) {
   const [editingItemId, setEditingItemId] = useState(null);
   const [draftColor, setDraftColor] = useState('');
