@@ -20,6 +20,7 @@ export default function CartScreen({
   onContinueShopping, //function para bumalik sa homescreen
   onSaveOrder, //function para isave an order
 }) {
+  //Gingagamit ini na state para mag-edit san color ngan size san item sa cart.
   const [editingItemId, setEditingItemId] = useState(null);
   const [draftColor, setDraftColor] = useState('');
   const [draftSize, setDraftSize] = useState(null);
