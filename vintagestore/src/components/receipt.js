@@ -87,6 +87,7 @@ export default function CheckoutFlow({
             <ScrollView
               style={styles.checkoutItems}
               showsVerticalScrollIndicator={false}>
+                {/*nagpapakita san mga item sa cart kaupod sa presyo, kulay, size, at quantity*/}
               {cartItems.map((item) => (
                 <View key={item.id} style={styles.checkoutItem}>
                   <View style={styles.checkoutItemCopy}>
