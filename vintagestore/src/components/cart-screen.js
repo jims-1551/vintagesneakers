@@ -34,6 +34,7 @@ export default function CartScreen({
   const formatPrice = (amount) =>
     `₱${amount.toLocaleString('en-PH', { maximumFractionDigits: 2 })}`;
 
+  //anpagtikang san pag-edit san napili nga item.
   const startEditing = (item) => {
     setEditingItemId(item.id);
     setDraftColor(item.color);
