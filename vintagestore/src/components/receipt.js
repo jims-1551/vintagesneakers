@@ -12,6 +12,7 @@ import {
 // asya an default na payment method.
 const PAYMENT_METHOD = 'Cash on Delivery (COD)';
 
+// Nagpaapakita san receipt.
 export default function CheckoutFlow({
   cartItems,
   subtotal,
