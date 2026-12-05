@@ -30,6 +30,7 @@ export default function CartScreen({
     (total, item) => total + item.unitPrice * item.quantity,
     0
   );
+  //format san gamit an Philippine peso symbol.
   const formatPrice = (amount) =>
     `₱${amount.toLocaleString('en-PH', { maximumFractionDigits: 2 })}`;
 
