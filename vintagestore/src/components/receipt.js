@@ -9,6 +9,7 @@ import {
   View,
 } from 'react-native';
 
+// asya an default na payment method.
 const PAYMENT_METHOD = 'Cash on Delivery (COD)';
 
 export default function CheckoutFlow({
