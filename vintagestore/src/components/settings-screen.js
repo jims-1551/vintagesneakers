@@ -42,6 +42,7 @@ const styles = StyleSheet.create({
     fontSize: 24,
     fontWeight: '800',
   },
+  //for sub
   subtitle: {
     marginTop: 5,
     color: '#6F5944',
