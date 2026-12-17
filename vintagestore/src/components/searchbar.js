@@ -61,6 +61,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
+  //para sa pag cleartext
   clearText: {
     color: '#8C7A6B',
     fontSize: 24,
