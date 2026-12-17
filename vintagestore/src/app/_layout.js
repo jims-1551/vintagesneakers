@@ -16,7 +16,7 @@ export default function RootLayout() {
     </ThemeProvider>
   );
 }
-
+//function sa store navigations
 function StoreNavigation() {
   const router = useRouter();
   const { status, error, retry } = useStore();
