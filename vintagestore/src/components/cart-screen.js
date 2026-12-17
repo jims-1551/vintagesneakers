@@ -236,6 +236,7 @@ const styles = StyleSheet.create({
     marginTop: 8,
     maxWidth: 280,
   },
+  //para sa continue button
   continueButton: {
     marginTop: 20,
     paddingHorizontal: 22,
