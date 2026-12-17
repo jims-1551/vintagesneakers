@@ -68,6 +68,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#E9DECF',
   },
+  //padding sa about tittle
   aboutTitle: {
     color: '#2C221E',
     fontSize: 18,
