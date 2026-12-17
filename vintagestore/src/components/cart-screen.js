@@ -244,6 +244,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#5A3825',
     borderRadius: 10,
   },
+  //adi an sa text na continue sa sulod san continue button
   continueButtonText: { color: '#FFFDFB', fontSize: 14, fontWeight: '700' },
   cartHeader: {
     flexDirection: 'row',
