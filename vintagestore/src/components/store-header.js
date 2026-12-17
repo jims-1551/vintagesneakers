@@ -22,7 +22,7 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: '#d6c6be', 
   },
-
+//padding sa header tittle
   headerTitle: {
     color: '#FFFDFB',
     fontSize: 40,
