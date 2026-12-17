@@ -60,6 +60,7 @@ const styles = StyleSheet.create({
     fontWeight: '800',
     letterSpacing: 1,
   },
+  //padding sa about card section san settings
   aboutCard: {
     padding: 16,
     backgroundColor: '#FFFDFB',
