@@ -74,6 +74,7 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: '700',
   },
+  //padding sa about discription
   aboutDescription: {
     marginTop: 10,
     color: '#746355',
