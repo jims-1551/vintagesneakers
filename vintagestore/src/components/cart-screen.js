@@ -67,7 +67,7 @@ export default function CartScreen({
       </View>
     );
   }
-
+//return function sa clearcart
   return (
     <View style={styles.container}>
       <View style={styles.cartHeader}>
