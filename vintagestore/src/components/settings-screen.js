@@ -36,6 +36,7 @@ const styles = StyleSheet.create({
     padding: 20,
     paddingBottom: 32,
   },
+  //padding sa tittle
   title: {
     color: '#2C221E',
     fontSize: 24,
