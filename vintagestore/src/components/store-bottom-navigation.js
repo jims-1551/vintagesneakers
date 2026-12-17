@@ -5,7 +5,7 @@ const tabs = [
   { name: 'cart', label: 'Cart', icon: '🛒' },
   { name: 'settings', label: 'Settings', icon: '⚙️' },
 ];
-
+//function para sa button navigation san screen
 export default function StoreBottomNavigation({ activeTab, onChangeTab }) {
   return (
     <View style={styles.bottomNav}>
