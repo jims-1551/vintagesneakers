@@ -284,7 +284,7 @@ export default function HomeScreen({
   // Kung hain product card ang currently opened para makita ang option ng color/size.
   const [selectedProduct, setSelectedProduct] = useState(null);
 
-  // Nag-iimbak san napiling color per product para ma-preserve ang state.
+  // Nag-iimbak san napili na color per product para ma e preserve ang state.
   const [selectedColors, setSelectedColors] = useState({});
 
   // Nag iimbak san napiling size per product bago i-add sa cart.
