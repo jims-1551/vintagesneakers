@@ -9,7 +9,7 @@ export default function StoreHeader() {
     </View>
   );
 }
-
+//header style for dashboard
 const styles = StyleSheet.create({
   header: {
     minHeight: 132,
