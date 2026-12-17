@@ -261,6 +261,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 8,
   },
+  //style para sa clearbutton text
   clearButtonText: { color: '#8B4A35', fontSize: 12, fontWeight: '700' },
   cartList: { paddingBottom: 12, gap: 10 },
   cartItem: {
