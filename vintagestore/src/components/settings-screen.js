@@ -48,6 +48,7 @@ const styles = StyleSheet.create({
     color: '#6F5944',
     fontSize: 14,
   },
+  //margin sa section
   section: {
     marginTop: 28,
   },
