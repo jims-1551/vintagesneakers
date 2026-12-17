@@ -277,7 +277,7 @@ export default function HomeScreen({
   initialCategory = 'All',
   products = initialProducts,
 }) {
-  // Kung aling category ang currently active, halimbawa: All o shoes.
+  // Kung alin na category ang currently active, halimbawa: All o shoes.
   const [activeCategory, setActiveCategory] = useState(initialCategory);
   const [searchQuery, setSearchQuery] = useState('');
 
