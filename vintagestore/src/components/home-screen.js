@@ -287,7 +287,7 @@ export default function HomeScreen({
   // Nag-iimbak san napiling color per product para ma-preserve ang state.
   const [selectedColors, setSelectedColors] = useState({});
 
-  // Nag-iimbak san napiling size per product bago i-add sa cart.
+  // Nag iimbak san napiling size per product bago i-add sa cart.
   const [selectedSizes, setSelectedSizes] = useState({});
 
   const normalizedQuery = searchQuery.trim().toLowerCase();
