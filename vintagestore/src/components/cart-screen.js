@@ -40,7 +40,7 @@ export default function CartScreen({
     setDraftColor(item.color);
     setDraftSize(item.size);
   };
-
+// para sa item id
   const saveVariant = async (itemId) => {
     const saved = await onEditVariant(itemId, draftColor, draftSize);
 
