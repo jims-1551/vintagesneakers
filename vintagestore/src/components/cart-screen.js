@@ -293,6 +293,7 @@ const styles = StyleSheet.create({
     paddingVertical: 3,
     fontSize: 10,
   },
+  //para sa item prices
   cartItemPrice: { color: '#8C7A6B', fontSize: 11, marginTop: 7 },
   itemActions: {
     flexDirection: 'row',
