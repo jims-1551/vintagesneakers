@@ -14,7 +14,7 @@ export default function CartRoute() {
     clearCart,
     placeOrder,
   } = useStore();
-
+//return function sa cart screen
   return (
     <View style={styles.container}>
     <CartScreen
