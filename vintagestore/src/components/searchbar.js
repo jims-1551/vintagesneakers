@@ -41,6 +41,7 @@ const styles = StyleSheet.create({
     borderColor: '#E2D5C2',
     borderRadius: 10,
   },
+  //search icon
   searchIcon: {
     width: 44,
     textAlign: 'center',
