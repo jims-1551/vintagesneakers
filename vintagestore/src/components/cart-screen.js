@@ -325,6 +325,7 @@ const styles = StyleSheet.create({
     fontSize: 13,
     fontWeight: '700',
   },
+  //para sa remove button sa navigation
   removeButton: { paddingVertical: 6, paddingHorizontal: 2 },
   removeButtonText: { color: '#9B4D3D', fontSize: 11, fontWeight: '700' },
   editButton: { paddingVertical: 6, paddingHorizontal: 2 },
