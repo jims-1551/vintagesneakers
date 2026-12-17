@@ -29,6 +29,7 @@ const styles = StyleSheet.create({
     fontWeight: '800',
     textAlign: 'center',
   },
+  //padding para sa sub tittle
   headerSubtitle: {
     marginTop: 4,
     color: '#D8C8B8',
