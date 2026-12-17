@@ -26,7 +26,7 @@ export default function SettingsScreen() {
     </ScrollView>
   );
 }
-
+//container san settings screen
 const styles = StyleSheet.create({
   container: {
     flex: 1,
