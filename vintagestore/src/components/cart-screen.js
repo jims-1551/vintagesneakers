@@ -273,6 +273,7 @@ const styles = StyleSheet.create({
     borderColor: '#E9DECF',
     padding: 12,
   },
+  //padding sa cart item image
   cartItemImage: { width: 82, height: 96, borderRadius: 9, marginRight: 11 },
   cartItemDetails: { flex: 1, minWidth: 0 },
   cartItemCategory: {
