@@ -222,7 +222,7 @@ export default function CartScreen({
     </View>
   );
 }
-
+//style sa cart screen
 const styles = StyleSheet.create({
   container: { flex: 1, paddingHorizontal: 16, paddingTop: 16, paddingBottom: 12 },
   emptyCartState: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 28 },
