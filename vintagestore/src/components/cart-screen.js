@@ -315,6 +315,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
+  //for disable button
   disabledButton: { opacity: 0.35 },
   quantityButtonText: { color: '#5A3825', fontSize: 18, fontWeight: '600' },
   quantityText: {
