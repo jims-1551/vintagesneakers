@@ -28,7 +28,7 @@ export default function StoreBottomNavigation({ activeTab, onChangeTab }) {
     </View>
   );
 }
-
+//for button navigation
 const styles = StyleSheet.create({
   bottomNav: {
     flexDirection: 'row',
