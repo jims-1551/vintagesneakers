@@ -31,6 +31,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
   },
+  //padding sa content box
   content: {
     padding: 20,
     paddingBottom: 32,
