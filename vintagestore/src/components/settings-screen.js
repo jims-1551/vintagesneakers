@@ -52,6 +52,7 @@ const styles = StyleSheet.create({
   section: {
     marginTop: 28,
   },
+  //section tittle padding
   sectionTitle: {
     marginBottom: 10,
     color: '#8A6F58',
