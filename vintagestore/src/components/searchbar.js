@@ -54,6 +54,7 @@ const styles = StyleSheet.create({
     color: '#2C221E',
     fontSize: 14,
   },
+  //para sa clear button
   clearButton: {
     width: 38,
     height: '100%',
