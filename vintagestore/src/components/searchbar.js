@@ -28,7 +28,7 @@ export default function SearchBar({ value, onChangeText }) {
     </View>
   );
 }
-
+// style for searchbar screen
 const styles = StyleSheet.create({
   container: {
     height: 48,
