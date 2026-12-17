@@ -39,6 +39,7 @@ const styles = StyleSheet.create({
     borderTopWidth: 1,
     borderTopColor: '#E9DECF',
   },
+  //padding sa navigation items
   navItem: { alignItems: 'center' },
   navIcon: { fontSize: 20, opacity: 0.5 },
   navLabel: { fontSize: 12, color: '#8C7A6B', marginTop: 2, fontWeight: '600' },
